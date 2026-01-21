@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Booking - Manus Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Bebas Neue & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">MANUS <span>CINEMA</span></h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Movies Section -->
+        <section id="movies-section">
+            <h2 class="section-title">Hozirda Ekranlarda</h2>
+            <div id="movies-container" class="movies-grid">
+                <!-- Movies will be loaded here via JS -->
+                <div class="loading">Filmlar yuklanmoqda...</div>
+            </div>
+        </section>
+
+        <!-- Booking Section (Hidden by default) -->
+        <section id="booking-section" class="hidden">
+            <div class="booking-header">
+                <button id="back-btn" class="btn-secondary">← Orqaga</button>
+                <h2 id="selected-movie-title">Film Nomi</h2>
+            </div>
+
+            <div class="booking-container">
+                <!-- Seat Map -->
+                <div class="seat-map-container">
+                    <div class="screen">EKRAN</div>
+                    <div id="seat-map" class="seat-map">
+                        <!-- Seats will be generated here -->
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item"><div class="seat available"></div><span>Bo'sh</span></div>
+                        <div class="legend-item"><div class="seat selected"></div><span>Tanlangan</span></div>
+                        <div class="legend-item"><div class="seat occupied"></div><span>Band</span></div>
+                    </div>
+                </div>
+
+                <!-- Booking Info -->
+                <div class="booking-summary">
+                    <h3>Buyurtma Tafsilotlari</h3>
+                    <div class="summary-item">
+                        <span>Tanlangan joylar:</span>
+                        <span id="selected-seats-list">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Umumiy narx:</span>
+                        <span id="total-price">0 so'm</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="user-name">Ismingiz:</label>
+                        <input type="text" id="user-name" placeholder="Ismingizni kiriting">
+                    </div>
+                    <button id="confirm-booking-btn" class="btn-primary" disabled>Band qilish</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Trailer Modal -->
+    <div id="trailer-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="video-container">
+                <iframe id="trailer-video" width="560" height="315" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
